@@ -6,6 +6,10 @@ A local strength training journal for logging sets, reviewing personal records a
 
 **All workout figures shown here are synthetic.** The screenshots come from the running app. Demo Mode generates 36 workouts and 216 sets across 12 weeks in memory. Each of the six exercises has a distinct progression, including plateaus and lighter sessions.
 
+## Optional Machine Learning experiment
+
+An isolated [activity recognition benchmark](ml/README.md) compares a baseline with logistic regression on the public UCI HAR smartphone-sensor dataset, using person-disjoint validation and held-out evaluation. **It does not analyze your IronMetrics workouts, predict strength or train on Demo Mode.** A locally executed run on the original UCI HAR dataset achieved **95.49% held-out accuracy** and **95.46% macro-F1** (majority-class baseline: **18.22% accuracy**). Full protocol, confusion matrix and limitations are documented in the [ML experiment README](ml/README.md). These scores measure recognition of six everyday activities, not gym lifts.
+
 ## Run with Docker Compose
 
 From the project root, with Docker and Compose installed, run the following command.
