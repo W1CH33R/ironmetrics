@@ -48,3 +48,5 @@ Thumbs.db
 /screenshots/
 release/
 ml/results/
+ml/dataset/
+ml/datasets/
