@@ -1,0 +1,12 @@
+*
+!app.py
+!style.css
+!training.jpg
+!pyproject.toml
+!requirements.txt
+!ironmetrics/
+ironmetrics/*
+!ironmetrics/*.py
+!.streamlit/
+.streamlit/*
+!.streamlit/config.toml

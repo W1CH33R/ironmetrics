@@ -1,0 +1,37 @@
+name: IronMetrics checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install project and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Check Python sources
+        run: python -m compileall -q app.py ironmetrics
+      - name: Run unit and Streamlit integration tests
+        run: python -m pytest -q
+      - name: Validate Compose and start the app
+        run: |
+          docker compose config --quiet
+          docker compose up --build -d
+          curl --retry 15 --retry-delay 2 --retry-all-errors --fail http://127.0.0.1:8502/_stcore/health
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop the app
+        if: always()
+        run: docker compose down
