@@ -1,0 +1,5 @@
+title,start_time,end_time,exercise_title,set_index,set_type,weight_kg,reps,rpe
+Upper A,2026-09-14 18:00:00,2026-09-14 19:00:00,Bench Press (Barbell),0,normal,70,8,8
+Upper A,2026-09-14 18:00:00,2026-09-14 19:00:00,Bench Press (Barbell),1,normal,70,7,9
+Upper A,2026-09-14 18:00:00,2026-09-14 19:00:00,Bent Over Row (Barbell),0,normal,65,10,8
+Upper B,2026-09-16 18:00:00,2026-09-16 19:00:00,Overhead Press (Barbell),0,normal,45,6,8

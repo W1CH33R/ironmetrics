@@ -1,0 +1,10 @@
+services:
+  ironmetrics:
+    build: .
+    ports:
+      - "127.0.0.1:8502:8501"
+    environment:
+      IRONMETRICS_DB_PATH: /app/local_data/ironmetrics.db
+    volumes:
+      - ./local_data:/app/local_data
+    restart: unless-stopped
